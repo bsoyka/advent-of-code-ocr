@@ -19,14 +19,14 @@ repos:
           --markdown-linebreak-ext=md
         ]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 5ba58aca0bd5bc7c0e1c0fc45af2e88d6a2bde83  # frozen: v0.14.10
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4  # frozen: v0.17.7
     hooks:
       - id: ruff-check
         args:
           - --fix
       - id: ruff-format
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 5ccbe86b8ad6bd7c28b6944a7553c075ae833637  # frozen: 0.9.21
+    rev: 2eebb15a678f00f4bbce9fd2eea72aa5213b3dbd  # frozen: 0.13.15
     hooks:
       - id: uv-lock
 ci:

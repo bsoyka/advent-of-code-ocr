@@ -14,6 +14,8 @@ def test_cli_without_click(monkeypatch: pytest.MonkeyPatch) -> None:
     """Explain how to install the CLI when only the library is available."""
     monkeypatch.delitem(sys.modules, 'advent_of_code_ocr.cli')
     monkeypatch.setitem(sys.modules, 'click', None)
+    # Importing the entry point during module discovery must not exit.
+    runpy.run_module('advent_of_code_ocr.__main__')
     with pytest.raises(SystemExit, match=r'advent-of-code-ocr\[cli\]'):
         runpy.run_module('advent_of_code_ocr', run_name='__main__')
 

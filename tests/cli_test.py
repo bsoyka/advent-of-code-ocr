@@ -1,10 +1,21 @@
 """Test cases for the CLI of the Advent of Code OCR application."""
 
+import runpy
+import sys
+
 import pytest
 from click.testing import CliRunner
 
 from advent_of_code_ocr.characters import ALPHABET_6
 from advent_of_code_ocr.cli import convert
+
+
+def test_cli_without_click(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Explain how to install the CLI when only the library is available."""
+    monkeypatch.delitem(sys.modules, 'advent_of_code_ocr.cli')
+    monkeypatch.setitem(sys.modules, 'click', None)
+    with pytest.raises(SystemExit, match=r'advent-of-code-ocr\[cli\]'):
+        runpy.run_module('advent_of_code_ocr', run_name='__main__')
 
 
 @pytest.mark.parametrize(('test_input', 'expected'), ALPHABET_6.items())

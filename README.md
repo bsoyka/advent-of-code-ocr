@@ -30,6 +30,15 @@ $ uv add advent-of-code-ocr
 $ pip install advent-of-code-ocr
 ```
 
+The library has no runtime dependencies. To use the command-line interface,
+install the `cli` extra, which includes Click.
+
+```sh
+$ uv add 'advent-of-code-ocr[cli]'
+$ pip install 'advent-of-code-ocr[cli]'
+$ python -m advent_of_code_ocr --help
+```
+
 Advent of Code OCR officially supports Python 3.9+.
 
 **[Read the documentation][docs]** to learn how to use Advent of Code OCR.

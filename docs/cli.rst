@@ -1,7 +1,14 @@
 Command-line interface
 ----------------------
 
-Advent of Code OCR provides a command-line interface (CLI) for easy interaction with the tool.
+Install the ``cli`` extra with your preferred package manager to include Click.
+
+.. code-block:: shell
+
+    $ uv add 'advent-of-code-ocr[cli]'
+    $ pip install 'advent-of-code-ocr[cli]'
+
+Run the CLI with ``python -m advent_of_code_ocr``.
 
 .. code::
 

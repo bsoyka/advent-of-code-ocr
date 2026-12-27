@@ -51,6 +51,9 @@ Install it with your preferred package manager:
     $ uv add advent-of-code-ocr
     $ pip install advent-of-code-ocr
 
+The library has no runtime dependencies. To use the :doc:`command-line interface <cli>`,
+install ``advent-of-code-ocr[cli]`` to include Click.
+
 advent-of-code-ocr officially supports Python 3.9+.
 
 .. toctree::

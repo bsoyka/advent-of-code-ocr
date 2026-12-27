@@ -12,7 +12,9 @@ resolution-markers = [
 name = "advent-of-code-ocr"
 version = "1.1.0"
 source = { editable = "." }
-dependencies = [
+
+[package.optional-dependencies]
+cli = [
     { name = "click", version = "8.1.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "click", version = "8.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
@@ -33,6 +35,8 @@ gha-update = [
     { name = "gha-update", marker = "python_full_version >= '3.12'" },
 ]
 tests = [
+    { name = "click", version = "8.1.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
+    { name = "click", version = "8.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "numpy", version = "2.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.10.*'" },
     { name = "numpy", version = "2.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -41,6 +45,8 @@ tests = [
     { name = "tomli", marker = "python_full_version < '3.11'" },
 ]
 typing = [
+    { name = "click", version = "8.1.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
+    { name = "click", version = "8.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "mypy" },
     { name = "numpy", version = "2.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.10.*'" },
@@ -50,7 +56,8 @@ typing = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "click", specifier = ">=8.1.8" }]
+requires-dist = [{ name = "click", marker = "extra == 'cli'", specifier = ">=8.1.8" }]
+provides-extras = ["cli"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -62,12 +69,14 @@ dev = [
 docs = [{ name = "sphinx" }]
 gha-update = [{ name = "gha-update", marker = "python_full_version >= '3.12'" }]
 tests = [
+    { name = "click", specifier = ">=8.1.8" },
     { name = "numpy" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=1.1.0" },
 ]
 typing = [
+    { name = "click", specifier = ">=8.1.8" },
     { name = "mypy" },
     { name = "numpy" },
     { name = "pytest" },

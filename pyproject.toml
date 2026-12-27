@@ -25,7 +25,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Typing :: Typed",
 ]
-dependencies = [
+
+[project.optional-dependencies]
+cli = [
     "click>=8.1.8",
 ]
 
@@ -43,12 +45,14 @@ gha-update = [
     "gha-update ; python_version >= '3.12'",
 ]
 tests = [
+    "click>=8.1.8",
     "numpy",
     "pytest",
     "pytest-cov",
     "tomli >= 1.1.0 ; python_version < '3.11'",
 ]
 typing = [
+    "click>=8.1.8",
     "mypy",
     "numpy",
     "pytest",
